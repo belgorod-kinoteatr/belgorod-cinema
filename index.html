@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинотеатр «Белгород» — афиша, бронирование, оплата</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">БЕЛГОРОД кинтеатр</a>
+    <nav class="nav">
+      <a href="#afisha">Афиша</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#hall">Зал</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-primary" href="#hall">Купить билет</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Город Белгород • Премьеры каждую неделю</p>
+        <h1>КИНО, КОТОРОЕ <span class="accent">ХОЧЕТСЯ</span> СМОТРЕТЬ</h1>
+        <p class="hero-lead">Современный зал, удобные места и бронирование билетов онлайн.</p>
+        <a class="btn btn-primary" href="#afisha">Выбрать фильм</a>
+      </div>
+    </section>
+
+    <section class="section" id="afisha">
+      <div class="section-head">
+        <p class="eyebrow">Афиша</p>
+        <h2>СЕЙЧАС В ПРОКАТЕ</h2>
+      </div>
+      <div class="movies-grid" id="moviesGrid"></div>
+    </section>
+
+    <section class="section section-dark" id="hall">
+      <div class="section-head">
+        <p class="eyebrow">Бронирование</p>
+        <h2>ВЫБЕРИТЕ МЕСТО</h2>
+      </div>
+      <div class="booking-layout">
+        <div class="hall-wrap">
+          <div class="screen"><span>ЭКРАН</span></div>
+          <div class="seats" id="seats"></div>
+        </div>
+        <aside class="order-card">
+          <div class="order-head">
+            <p class="eyebrow">Ваш заказ</p>
+            <h3 id="orderMovie">Фильм не выбран</h3>
+            <p class="order-sub" id="orderMeta">Выберите сеанс из афиши</p>
+          </div>
+          <div class="order-rows">
+            <div class="order-row"><span>Места</span><strong id="orderSeats">—</strong></div>
+            <div class="order-row"><span>Билетов</span><strong id="orderCount">0</strong></div>
+            <div class="order-row"><span>Цена</span><strong id="orderPrice">0 руб</strong></div>
+          </div>
+          <div class="order-total"><span>К оплате</span><strong id="orderTotal">0 руб</strong></div>
+          <label class="field"><span>Ваше имя</span><input type="text" id="customerName" placeholder="Например, Андрей"></label>
+          <label class="field"><span>Телефон</span><input type="tel" id="customerPhone" placeholder="+7..."></label>
+          <button class="btn btn-primary btn-full" id="payBtn">Перейти к оплате</button>
+          <div class="order-note" id="paymentNote"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-dark contacts" id="contacts">
+      <div class="contacts-grid">
+        <div>
+          <p class="eyebrow">Контакты</p>
+          <h2>ЖДЕМ В КИНО</h2>
+          <div class="contact-list">
+            <div class="contact-item"><span>Адрес</span><strong>г. Белгород, ул. Центральная, 1</strong></div>
+            <div class="contact-item"><span>Телефон</span><strong>+7 (0XX) XXX-XX-XX</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="payModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Оплата</p>
+      <h3 id="modalTitle">Подтверждение бронирования</h3>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="confirmPayLink" href="#" target="_blank">Перейти в бота для оплаты</a>
+      </div>
+      <p class="modal-hint" id="modalHint"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
