@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cinema-bilhorod-api
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONOBANK_CARD
+        value: 4441111145963314
+      - key: MONOBANK_JAR_LINK
+        value: ""
