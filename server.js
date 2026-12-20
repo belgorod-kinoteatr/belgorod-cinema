@@ -14,41 +14,52 @@ try { orders = JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf8')); } catch {}
 function save() { fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2)); }
 
 const CARD = process.env.MONOBANK_CARD || '4441111145963314';
-const JAR_LINK = process.env.MONOBANK_JAR_LINK || ''; // https://send.monobank.ua/jar/XXXX
 
 app.post('/api/order', (req, res) => {
-  const { movie, time, seats, total, name, phone } = req.body;
+  const { movie, time, seats, total, name, phone, comment } = req.body;
   if (!total || !seats || !seats.length) {
     return res.status(400).json({ error: 'Немає даних замовлення' });
   }
   const id = 'ORD_' + Date.now();
-  const comment = `Кінотеатр «Білгород»: ${movie} | ${time} | ${seats} | ${name} ${phone}`;
+  const seatsStr = Array.isArray(seats) ? seats.join(',') : seats;
+  const c = comment || `Билет: ${movie} | ${time} | ${seatsStr} | ${name} ${phone}`;
   const amount = Math.round(total * 100) / 100;
 
-  let paymentUrl = '';
-  if (JAR_LINK) {
-    try {
-      const u = new URL(JAR_LINK);
-      u.searchParams.set('a', String(amount));
-      u.searchParams.set('t', comment.slice(0, 140));
-      paymentUrl = u.toString();
-    } catch { paymentUrl = JAR_LINK; }
-  } else {
-    paymentUrl = `https://send.monobank.ua/${CARD}?amount=${amount}&comment=${encodeURIComponent(comment)}`;
-  }
-
   orders[id] = {
-    movie, time, seats, total: amount, name, phone, comment,
-    status: 'created', paymentUrl, createdAt: new Date().toISOString()
+    movie, time, seats: seatsStr, total: amount, name, phone, comment: c,
+    status: 'created', receiptPhoto: null, adminChatId: null, createdAt: new Date().toISOString()
   };
   save();
-  res.json({ orderId: id, paymentUrl, total: amount });
+  res.json({ orderId: id, total: amount });
 });
 
 app.get('/api/order/:id', (req, res) => {
   const o = orders[req.params.id];
   if (!o) return res.status(404).json({ error: 'Не знайдено' });
-  res.json({ orderId: req.params.id, status: o.status, total: o.total, movie: o.movie, time: o.time, seats: o.seats });
+  res.json({ orderId: req.params.id, status: o.status, total: o.total, movie: o.movie, time: o.time, seats: o.seats, name: o.name, phone: o.phone });
+});
+
+// Оновлення статусу замовлення (викликається ботом або адміном)
+app.patch('/api/order/:id/status', (req, res) => {
+  const { status, adminChatId } = req.body;
+  const o = orders[req.params.id];
+  if (!o) return res.status(404).json({ error: 'Не знайдено' });
+  o.status = status;
+  if (adminChatId) o.adminChatId = adminChatId;
+  save();
+  res.json({ ok: true, orderId: req.params.id, status: o.status });
+});
+
+// Зберегти посилання на фото квитанції (бот надсилає file_id)
+app.post('/api/order/:id/receipt', (req, res) => {
+  const { fileId, adminChatId } = req.body;
+  const o = orders[req.params.id];
+  if (!o) return res.status(404).json({ error: 'Не знайдено' });
+  o.receiptPhoto = fileId;
+  o.status = 'pending_receipt';
+  if (adminChatId) o.adminChatId = adminChatId;
+  save();
+  res.json({ ok: true, orderId: req.params.id, status: o.status });
 });
 
 app.post('/api/webhook', (req, res) => {
