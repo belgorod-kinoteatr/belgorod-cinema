@@ -7,5 +7,15 @@ services:
     envVars:
       - key: MONOBANK_CARD
         value: 4441111145963314
-      - key: MONOBANK_JAR_LINK
-        value: ""
+  - type: web
+    name: cinema-bilhorod-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        value: ""  # вставте токен бота від @BotFather
+      - key: ADMIN_CHAT_ID
+        value: ""  # вставьте ID вашего чата (узнать у @userinfobot)
+      - key: BACKEND_URL
+        value: "https://cinema-bilhorod-api.onrender.com"
