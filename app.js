@@ -363,7 +363,7 @@
         const r = await fetch(`${BACKEND_URL}/api/order/${orderId}`);
         const o = await r.json();
         if (o.status === 'paid') {
-          toast("Оплата подтверждена! Бронь #${orderId}");
+          toast(`Оплата подтверждена! Бронь #${orderId}`);
           closeModal();
           state.selected.clear();
           renderSeats(); renderOrder();
@@ -433,7 +433,7 @@
     $("#dayFilters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter");
       if (!btn) return;
-      $$.(".filter").forEach(b => b.classList.toggle("active", b === btn));
+      $((".filter").forEach(b => b.classList.toggle("active", b === btn));
       state.day = btn.dataset.day;
       state.selected.clear();
       renderSchedule();
