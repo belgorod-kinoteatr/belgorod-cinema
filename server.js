@@ -36,7 +36,7 @@ app.post('/api/order', (req, res) => {
 app.get('/api/order/:id', (req, res) => {
   const o = orders[req.params.id];
   if (!o) return res.status(404).json({ error: 'Не знайдено' });
-  res.json({ orderId: req.params.id, status: o.status, total: o.total, movie: o.movie, time: o.time, seats: o.seats, name: o.name, phone: o.phone });
+  res.json({ orderId: req.params.id, status: o.status, total: o.total, movie: o.movie, time: o.time, seats: o.seats, name: o.name, phone: o.phone, adminChatId: o.adminChatId || null });
 });
 
 // Оновлення статусу замовлення (викликається ботом або адміном)
