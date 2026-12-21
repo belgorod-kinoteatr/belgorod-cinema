@@ -15,7 +15,7 @@
       tag: "Хит",
       poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop",
       desc: "Эпическая сага о выборе, власти и пустынной планете Арракис.",
-      prices: { std: 140, vip: 220 },
+      prices: { std: 300, vip: 450 },
       times: ["11:20", "15:40", "19:30"]
     },
     {
@@ -28,7 +28,7 @@
       tag: "Семейный",
       poster: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=1200&auto=format&fit=crop",
       desc: "Новая история об эмоциях, которые взрослеют вместе с нами.",
-      prices: { std: 120, vip: 180 },
+      prices: { std: 200, vip: 300 },
       times: ["10:00", "12:30", "16:10"]
     },
     {
@@ -41,7 +41,7 @@
       tag: "Премьера",
       poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop",
       desc: "Масштабное противостояние титанов на большом экране.",
-      prices: { std: 150, vip: 230 },
+      prices: { std: 300, vip: 450 },
       times: ["13:10", "17:50", "21:00"]
     },
     {
@@ -54,7 +54,7 @@
       tag: "Новинка",
       poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1200&auto=format&fit=crop",
       desc: "История выживания, где каждый звук может стать последним.",
-      prices: { std: 140, vip: 210 },
+      prices: { std: 250, vip: 400 },
       times: ["18:20", "20:40", "22:30"]
     }
   ];
