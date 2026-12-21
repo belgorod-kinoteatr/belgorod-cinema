@@ -433,7 +433,7 @@
     $("#dayFilters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter");
       if (!btn) return;
-      $((".filter").forEach(b => b.classList.toggle("active", b === btn));
+      $$(".filter").forEach(b => b.classList.toggle("active", b === btn));
       state.day = btn.dataset.day;
       state.selected.clear();
       renderSchedule();
